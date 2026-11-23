@@ -604,6 +604,7 @@ body.menu-open { overflow: hidden; }
 .profile__who { flex: 0 0 300px; min-width: 0; }
 .profile__bio { flex: 1 1 0; min-width: 0; }
 .profile__who .t-sub { margin-top: 12px; }
+.profile__link { margin-top: 20px; height: 40px; padding: 0 18px; font-size: 14px; }
 .profile__bio li { position: relative; padding-left: 1.1em; }
 .profile__bio li::before { content: "•"; position: absolute; left: 0; color: var(--g600); }
 .pstats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
