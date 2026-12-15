@@ -1,0 +1,47 @@
+<form class="form dform" data-inquiry data-subject="기업진단" data-preset="{{preset}}" action="#" method="post">
+  <p class="dform__count" aria-live="polite">1 / 2</p>
+  <div class="dform__step">
+    <p class="dform__title">기업의 현재 상황을 알려 주세요</p>
+    <fieldset class="chips" data-label="사업자 유형"><legend>사업자 유형</legend><div class="chips__row">
+      <label><input type="radio" name="biz" value="법인사업자" required><span>법인사업자</span></label>
+      <label><input type="radio" name="biz" value="개인사업자"><span>개인사업자</span></label>
+      <label><input type="radio" name="biz" value="예비창업자"><span>예비창업자</span></label>
+    </div></fieldset>
+    <div class="field" data-label="업종"><label for="d-industry">업종</label><select id="d-industry" name="industry" required>
+      <option value="">선택해 주세요</option><option>제조업</option><option>IT · 소프트웨어</option><option>도소매 · 유통</option><option>서비스업</option><option>건설업</option><option>식품 · 외식</option><option>기타</option>
+    </select></div>
+    <fieldset class="chips" data-label="업력"><legend>업력</legend><div class="chips__row">
+      <label><input type="radio" name="age" value="1년 미만" required><span>1년 미만</span></label>
+      <label><input type="radio" name="age" value="1~3년"><span>1~3년</span></label>
+      <label><input type="radio" name="age" value="3~7년"><span>3~7년</span></label>
+      <label><input type="radio" name="age" value="7년 이상"><span>7년 이상</span></label>
+    </div></fieldset>
+    <div class="field" data-label="최근 연 매출"><label for="d-sales">최근 연 매출</label><select id="d-sales" name="sales" required>
+      <option value="">선택해 주세요</option><option>매출 없음</option><option>1억 원 미만</option><option>1억~5억 원</option><option>5억~10억 원</option><option>10억~50억 원</option><option>50억 원 이상</option>
+    </select></div>
+    <div class="field" data-label="소재지"><label for="d-region">소재지</label><select id="d-region" name="region" required>
+      <option value="">선택해 주세요</option><option>서울</option><option>경기</option><option>인천</option><option>부산</option><option>대구</option><option>광주</option><option>대전</option><option>울산</option><option>세종</option><option>강원</option><option>충북</option><option>충남</option><option>전북</option><option>전남</option><option>경북</option><option>경남</option><option>제주</option>
+    </select></div>
+    <fieldset class="chips" data-label="필요한 분야" data-min1><legend>필요한 분야 (복수 선택)</legend><div class="chips__row">
+      <label><input type="checkbox" name="need" value="기업인증"><span>기업인증</span></label>
+      <label><input type="checkbox" name="need" value="자금조달"><span>자금조달</span></label>
+      <label><input type="checkbox" name="need" value="정부지원사업 · R&amp;D"><span>정부지원사업 · R&amp;D</span></label>
+      <label><input type="checkbox" name="need" value="사업계획서 · IR"><span>사업계획서 · IR</span></label>
+      <label><input type="checkbox" name="need" value="경영전략"><span>경영전략</span></label>
+      <label><input type="checkbox" name="need" value="전반적인 진단"><span>전반적인 진단</span></label>
+    </div></fieldset>
+    <button class="btn btn--primary" type="button" data-next>다음</button>
+  </div>
+  <div class="dform__step" hidden>
+    <p class="dform__title">연락받으실 정보를 남겨 주세요</p>
+    <div class="field"><label for="d-name">담당자 이름</label><input id="d-name" name="name" type="text" placeholder="예) 홍길동" autocomplete="name" required></div>
+    <div class="field"><label for="d-phone">연락처</label><input id="d-phone" name="phone" type="tel" placeholder="예) 010-0000-0000" autocomplete="tel" inputmode="tel" required></div>
+    <div class="field"><label for="d-company">회사명 (선택)</label><input id="d-company" name="company" type="text" placeholder="예) 주식회사 예시" autocomplete="organization"></div>
+    <div class="field"><label for="d-email">이메일 (선택)</label><input id="d-email" name="email" type="email" placeholder="예) hello@example.com" autocomplete="email"></div>
+    <div class="field"><label for="d-message">추가로 남기실 말씀 (선택)</label><textarea id="d-message" name="message" placeholder="궁금한 점이나 현재 상황을 편하게 적어 주세요."></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="d-website">웹사이트</label><input id="d-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <label class="consent"><input type="checkbox" name="consent" value="yes" required><span><a href="{{root}}terms/privacy/" target="_blank" rel="noopener">개인정보 수집·이용</a>에 동의합니다</span></label>
+    <div class="dform__nav"><button class="btn btn--outline" type="button" data-prev>이전</button><button class="btn btn--primary" type="submit">진단 신청하기</button></div>
+    <p class="form__status" role="status" aria-live="polite"></p>
+  </div>
+</form>

@@ -215,8 +215,41 @@
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
   }
 
+  // multi-step forms (diagnosis landing): validate each .dform__step before showing the next
+  function initSteps(form) {
+    const steps = $$(".dform__step", form);
+    if (!steps.length) return;
+    const count = $(".dform__count", form);
+    let cur = 0;
+    const go = (i) => {
+      cur = i;
+      steps.forEach((s, j) => { s.hidden = j !== i; });
+      if (count) count.textContent = `${i + 1} / ${steps.length}`;
+    };
+    const groups = $$("[data-min1]", form);
+    const checkGroups = () => groups.forEach((g) => {
+      const boxes = $$("input", g);
+      boxes[0].setCustomValidity(boxes.some((b) => b.checked) ? "" : "하나 이상 선택해 주세요.");
+    });
+    groups.forEach((g) => g.addEventListener("change", checkGroups));
+    const preset = form.dataset.preset;
+    const applyPreset = () => { if (preset) $$("input[name=need]", form).forEach((b) => { b.checked = b.value === preset; }); };
+    applyPreset();
+    checkGroups();
+    $$("[data-next]", form).forEach((b) => b.addEventListener("click", () => {
+      const bad = $$("input, select, textarea", steps[cur]).find((c) => !c.checkValidity());
+      if (bad) { bad.reportValidity(); return; }
+      go(cur + 1);
+      $("input, select, textarea", steps[cur])?.focus();
+    }));
+    $$("[data-prev]", form).forEach((b) => b.addEventListener("click", () => go(cur - 1)));
+    // after a successful send form.reset() runs: start over at step 1
+    form.addEventListener("reset", () => setTimeout(() => { go(0); applyPreset(); checkGroups(); }));
+  }
+
   function initForms() {
     for (const form of $$("form[data-inquiry]")) {
+      initSteps(form);
       const status = $(".form__status", form);
       const say = (msg, kind) => { status.textContent = msg; status.className = "form__status" + (kind ? " is-" + kind : ""); };
       form.addEventListener("submit", async (e) => {
@@ -226,6 +259,13 @@
         if (data.get("website")) { form.reset(); say("문의가 접수되었습니다. 영업일 기준 하루 안에 연락드리겠습니다.", "ok"); showSent(); return; }
         if (!SHEET_ENDPOINT && !WEB3FORMS_KEY) { say("지금은 온라인 접수를 받을 수 없습니다. main@vlcom.co.kr로 보내 주세요.", "err"); return; }
         const v = Object.fromEntries(["company", "name", "email", "phone", "message"].map((k) => [k, String(data.get(k) || "").trim()]));
+        // extra answers (diagnosis survey): one entry per [data-label] group, checked values joined
+        const extra = {};
+        for (const g of $$("[data-label]", form)) {
+          const vals = $$("input, select", g).filter((i) => !/radio|checkbox/.test(i.type) || i.checked).map((i) => i.value.trim()).filter(Boolean);
+          if (vals.length) extra[g.dataset.label] = vals.join(", ");
+        }
+        const extraText = Object.entries(extra).map(([k, val]) => `${k}: ${val}`).join("\n");
         // Both services get a urlencoded body: it keeps this a "simple" request (a JSON body
         // triggers a CORS preflight both reject) and, unlike multipart, keeps Korean labels intact.
         const post = async (url, fields) => {
@@ -235,14 +275,15 @@
         };
         const payload = {
           access_key: WEB3FORMS_KEY,
-          subject: `[홈페이지 문의] ${v.company} · ${v.name}`,
+          subject: `[${form.dataset.subject || "홈페이지 문의"}] ${[v.company, v.name].filter(Boolean).join(" · ")}`,
           from_name: "밸류컴퍼스 홈페이지",
-          replyto: v.email,
-          "회사명": v.company,
+          ...(v.email && { replyto: v.email }),
+          "회사명": v.company || "-",
           "담당자 이름": v.name,
-          "이메일": v.email,
+          "이메일": v.email || "-",
           "연락처": v.phone,
-          "문의 내용": v.message,
+          ...extra,
+          "문의 내용": v.message || "-",
           "접수 페이지": location.pathname,
         };
         form.classList.add("is-sending");
@@ -250,7 +291,8 @@
         try {
           let sent = false;
           if (SHEET_ENDPOINT) {
-            try { await post(SHEET_ENDPOINT, { ...v, page: location.pathname }); sent = true; } catch (err) { if (!WEB3FORMS_KEY) throw err; }
+            const message = [extraText, v.message].filter(Boolean).join("\n\n");
+            try { await post(SHEET_ENDPOINT, { ...v, message, page: location.pathname }); sent = true; } catch (err) { if (!WEB3FORMS_KEY) throw err; }
           }
           if (!sent) await post(FORM_ENDPOINT, payload);
           form.reset();
