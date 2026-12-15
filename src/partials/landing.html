@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{robots}}
+<link rel="canonical" href="{{canonical}}">
+<meta name="theme-color" content="#f6f6f7">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="밸류컴퍼스">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="https://vlcom.co.kr/assets/img/og.png">
+<link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{root}}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{root}}apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="{{root}}assets/css/site.css?v={{version}}">
+<link rel="stylesheet" href="{{root}}assets/css/landing.css?v={{version}}">
+<script>document.documentElement.classList.add("js")</script>
+<script src="{{root}}assets/js/site.js?v={{version}}" defer></script>
+</head>
+<body class="lp {{bodyClass}}">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="lp-nav">
+  <a class="lp-nav__brand" href="{{root}}" aria-label="밸류컴퍼스 홈"><img src="{{root}}assets/img/logo.svg" alt="Valuecompass" width="151" height="22"></a>
+  <a class="lp-btn lp-btn--dark lp-btn--sm" href="#apply">{{cta}}</a>
+</header>
+<main id="main">
+{{content}}
+</main>
+<footer class="lp-foot">
+  <img src="{{root}}assets/img/logo.svg" alt="Valuecompass" width="121" height="18">
+  <p>밸류컴퍼스 (Valuecompass)<span class="sep">·</span>대표자 : 마강희<span class="sep">·</span>이메일 : <a href="mailto:main@vlcom.co.kr">main@vlcom.co.kr</a></p>
+  <p>서울특별시 금천구 가산디지털1로 142, 가산더스카이밸리1차 607호</p>
+  <p><a href="{{root}}">홈페이지</a><span class="sep">·</span><a href="{{root}}terms/privacy/">개인정보처리방침</a><span class="sep">·</span><a href="{{root}}terms/service/">이용약관</a></p>
+  <p>ⓒ 2026. Valuecompass. All rights reserved.</p>
+</footer>
+<a class="lp-float" href="#apply">무료 진단</a>
+</body>
+</html>

@@ -49,10 +49,10 @@ for (const f of readdirSync(join(ROOT, "src/pages")).filter((f) => f.endsWith(".
   const depth = is404 ? 0 : path.split("/").filter(Boolean).length;
   // the 404 page is served from any URL, so it cannot use relative links
   const root = is404 ? "/" : "../".repeat(depth);
-  const vars = { bodyClass: "", robots: "", preset: "", ...meta, path, root, version, canonical: SITE_URL + "/" + (is404 ? "" : path), content: "" };
+  const vars = { bodyClass: "", robots: "", preset: "", layout: "layout", ...meta, path, root, version, canonical: SITE_URL + "/" + (is404 ? "" : path), content: "" };
   // keep " · " separators on the end of a line, never at the start of the next one
   vars.content = render(body, vars).replace(/>([^<]+)</g, (m, t) => ">" + t.replace(/ · /g, " · ") + "<");
-  const html = render(partial("layout"), vars);
+  const html = render(partial(vars.layout), vars);
   const dest = is404 ? join(OUT, "404.html") : join(OUT, path, "index.html");
   mkdirSync(dirname(dest), { recursive: true });
   writeFileSync(dest, html);

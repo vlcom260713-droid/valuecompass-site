@@ -196,6 +196,25 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden && v.paused) play(); });
   }
 
+  /* ---------- landing hero: looping word ---------- */
+  function initCycle() {
+    for (const el of $$("[data-cycle]")) {
+      const words = el.dataset.cycle.split(",");
+      el.innerHTML = words.map((w) => `<span aria-hidden="true">${w}</span>`).join("") + `<span class="sr-only">${words[0]}</span>`;
+      const spans = $$("span[aria-hidden]", el);
+      let i = 0;
+      spans[0].classList.add("is-on");
+      if (reduceMQ.matches || spans.length < 2) continue;
+      setInterval(() => {
+        const prev = spans[i];
+        i = (i + 1) % spans.length;
+        prev.classList.replace("is-on", "is-off");
+        setTimeout(() => prev.classList.remove("is-off"), 600);
+        spans[i].classList.add("is-on");
+      }, 2200);
+    }
+  }
+
   /* ---------- inquiry forms ---------- */
   function showSent() {
     let dlg = $(".sent");
@@ -315,6 +334,7 @@
     initAmbient();
     initTicker();
     initVideo();
+    initCycle();
     initForms();
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
